@@ -85,7 +85,7 @@ export default function Dashboard() {
           <Text style={styles.title}>Dashboard</Text>
           <Text style={styles.subtitle}>Manufacturing Block A • Floor 1</Text>
         </View>
-        <View style={styles.liveChip}>
+        <View style={styles.liveChip} testID="live-indicator">
           <Animated.View style={[styles.liveDot, pulseStyle]} />
           <Text style={styles.liveText}>LIVE</Text>
         </View>

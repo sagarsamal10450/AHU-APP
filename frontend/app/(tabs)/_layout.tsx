@@ -24,6 +24,7 @@ export default function TabsLayout() {
         name="dashboard"
         options={{
           title: 'Dashboard',
+          tabBarButtonTestID: 'tab-dashboard',
           tabBarIcon: ({ color, size }) => <Ionicons name="grid-outline" color={color} size={size} />,
         }}
       />
@@ -31,6 +32,7 @@ export default function TabsLayout() {
         name="ahus"
         options={{
           title: 'AHUs',
+          tabBarButtonTestID: 'tab-ahus',
           tabBarIcon: ({ color, size }) => <Ionicons name="business-outline" color={color} size={size} />,
         }}
       />
@@ -38,6 +40,7 @@ export default function TabsLayout() {
         name="alarms"
         options={{
           title: 'Alarms',
+          tabBarButtonTestID: 'tab-alarms',
           tabBarIcon: ({ color, size }) => <Ionicons name="warning-outline" color={color} size={size} />,
         }}
       />
@@ -45,6 +48,7 @@ export default function TabsLayout() {
         name="settings"
         options={{
           title: 'Settings',
+          tabBarButtonTestID: 'tab-settings',
           tabBarIcon: ({ color, size }) => <Ionicons name="settings-outline" color={color} size={size} />,
         }}
       />
