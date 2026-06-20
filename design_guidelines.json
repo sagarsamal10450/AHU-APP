@@ -1,0 +1,122 @@
+{
+  "app_name": "AAD TECH Smart AHU",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A professional, crisp, and highly readable industrial command center that prioritizes operational clarity and real-time data monitoring over decorative elements.",
+  "color": {
+    "surface": "#FFFFFF",
+    "onSurface": "#111827",
+    "surfaceSecondary": "#F8FAFC",
+    "onSurfaceSecondary": "#334155",
+    "surfaceTertiary": "#F1F5F9",
+    "onSurfaceTertiary": "#475569",
+    "surfaceInverse": "#0F172A",
+    "onSurfaceInverse": "#F8FAFC",
+    "brand": "#1E3A8A",
+    "brandPrimary": "#1E3A8A",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#3B82F6",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#DBEAFE",
+    "onBrandTertiary": "#1E3A8A",
+    "success": "#10B981",
+    "onSuccess": "#FFFFFF",
+    "warning": "#F59E0B",
+    "onWarning": "#FFFFFF",
+    "error": "#EF4444",
+    "onError": "#FFFFFF",
+    "info": "#3B82F6",
+    "onInfo": "#FFFFFF",
+    "border": "#E2E8F0",
+    "borderStrong": "#CBD5E1",
+    "divider": "#F1F5F9"
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Geist",
+    "scale": { "sm": 12, "base": 14, "lg": 16, "xl": 20, "2xl": 24 }
+  },
+  "spacing": { 
+    "rule": "Generous padding on forms and cards to maintain enterprise feel, tight clustering for related numeric data (KPIs/Metrics) to ensure scannability.", 
+    "xs": 4, 
+    "sm": 8, 
+    "md": 12, 
+    "lg": 16, 
+    "xl": 24, 
+    "2xl": 32, 
+    "3xl": 48 
+  },
+  "radius_tokens": { "sm": 6, "md": 12, "lg": 20, "pill": 999 },
+  "shadow_tier": 1,
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": ["Use for sticky header bars over scrollable lists", "Use for the floating real-time auto-refresh indicator chip"],
+    "dont's": ["Do not use on data table cards", "Do not use on form inputs or standard buttons"]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    { 
+      "name": "Login", 
+      "purpose": "Authenticate operators with a secure, branded entry point.", 
+      "states": { "loading": "Subtle loading spinner on the login button.", "empty": "", "error": "Inline red validation text below inputs." },
+      "layout": "Hero image top half using `login_bg` with a gradient scrim (top to bottom fade). 'AAD TECH' wordmark in bold white at the top. The bottom half is a crisp white card overlapping the hero image containing Username/Password inputs, 'Remember Me' toggle, 'Forgot Password' text button, and a solid primary blue Login CTA. Add an SSO text link at the very bottom."
+    },
+    { 
+      "name": "Dashboard", 
+      "purpose": "Provide a bird's-eye view of all AHUs, critical KPIs, and an interactive floor map.", 
+      "states": { "loading": "Skeleton loaders for KPI cards.", "empty": "", "error": "Retry button centered in the data section." },
+      "layout": "Sticky header with 'Dashboard' and a 'Live' pulsing indicator. Top section: horizontal scrolling list of KPI cards (Total AHUs, Running, Critical, Energy). Middle section: A floor map container (use react-native-gesture-handler for a pinch-to-zoom view or horizontal scroll) showing status-colored markers (Green/Red/Yellow). Bottom section: A compact 'Active Alarms' list preview. Use native charts for Energy Consumption trends."
+    },
+    { 
+      "name": "AHUs", 
+      "purpose": "Detailed list of all Air Handling Units and EC Fan monitoring with filtering.", 
+      "states": { "loading": "List skeleton.", "empty": "Illustration indicating no AHUs matching the filter.", "error": "Failed to load AHU data, tap to retry." },
+      "layout": "Sticky top bar with filter chips (All, Running, Warning, Critical, Stopped). Below: a vertical scrollable list of AHU cards. Each card contains the AHU ID, a colored status dot, and a compact grid of live parameters (Temp, Humidity, Static Pressure, Fan RPM). Tapping a card opens a detailed view (bottom sheet or pushed screen) displaying EC Fan Fleet data, vibration metrics (X/Y/Z axes), and performance trend charts."
+    },
+    { 
+      "name": "Alarms", 
+      "purpose": "Prioritize and manage active system alarms with quick resolution actions.", 
+      "states": { "loading": "List skeleton.", "empty": "Centered checkmark icon with 'All systems normal'.", "error": "Failed to load alarms." },
+      "layout": "List of alarms sorted by severity (Critical first). Cards have a prominent left border indicating severity color (Red/Yellow). Information includes Timestamp, AHU ID, Parameter, and Threshold crossed. Include a 'WhatsApp Alert' icon button on each card for quick sharing, alongside an 'Acknowledge' primary action."
+    },
+    { 
+      "name": "Settings", 
+      "purpose": "Admin controls, report generation, and user preferences.", 
+      "states": { "loading": "Spinner in the center.", "empty": "", "error": "" },
+      "layout": "Standard iOS-style grouped list rows. Group 1: Reports & Analytics (Date range picker, Type filters, Export PDF/Excel buttons). Group 2: Notifications (Toggle for 'WhatsApp Alarms', Push notifications). Group 3: Admin (Alarm thresholds, User roles, System configuration). Each row has a left icon, title, and right chevron."
+    }
+  ],
+  "images": {
+    "login_bg": { 
+      "url": "https://images.pexels.com/photos/7605260/pexels-photo-7605260.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "dark": "https://images.pexels.com/photos/7605260/pexels-photo-7605260.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Abstract deep blue technology background"
+    },
+    "hvac_hero": {
+      "url": "https://images.pexels.com/photos/19431067/pexels-photo-19431067.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "dark": "https://images.pexels.com/photos/19431067/pexels-photo-19431067.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Modern ventilation duct exterior"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly preserve the 'blue color palette' for the brand theme as requested by the user, applying the provided 'brandPrimary' (#1E3A8A) to prominent headers, login panels, and primary CTA buttons.",
+    "Use react-native-reanimated to simulate the 'real-time auto-refresh' requirement. You can achieve this by making parameter values subtly flash or update at intervals, or having a pulsing 'Live' indicator in the header.",
+    "Translate dense web data tables into thumb-friendly native mobile cards. Never use horizontal scrolling raw tables; instead, use a card layout for each row (e.g., an AHU card showing its parameters in a 2-column mini-grid).",
+    "For the Floor Map, since rendering a full PDF or complex CAD is hard natively without a webview, mock a visual SVG canvas or use an image background (`hvac_hero` or abstract shape) overlaid with absolute positioned status pins (using gesture handler to pan/zoom if possible, or just a scrollview).",
+    "Integrate a 'WhatsApp' icon button in the Alarms cards and Settings profile. Use Linking.openURL('whatsapp://send?text=...') to simulate the notification behavior natively.",
+    "Utilize victory-native or react-native-gifted-charts for the EC Fan Performance trends and Energy Consumption charts to maintain a native feel.",
+    "Apply iOS-Native Clean spacing: generous padding around cards and forms, avoiding clutter. Do not use heavy shadows; stick to shadow_tier 1."
+  ]
+}
